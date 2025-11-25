@@ -1,0 +1,158 @@
+--------------------------------------------------------------------------
+ JulioVera Backend – API para Tienda Online (Spring Boot + AWS + Docker)
+--------------------------------------------------------------------------
+
+    Backend RESTful desarrollado para la tienda online JulioVera, implementado con arquitectura modular siguiendo buenas prácticas de desarrollo, seguridad y despliegue en la nube.
+Incluye autenticación JWT, WebSockets, gestión de pedidos, catálogo, usuarios, chat en tiempo real y envío de notificaciones por email.
+
+Este proyecto forma parte de un sistema completo Full Stack Angular + Spring Boot, desplegado en AWS bajo un entorno productivo con HTTPS, proxy reverso y contenedores Docker.
+
+-------------------------------
+ Características principales
+-------------------------------
+
+
+    --  Seguridad --
+
+Autenticación JWT stateless.
+
+Roles ADMIN / CLIENTE con protección granular en endpoints.
+
+CORS configurado para frontend en producción.
+
+HTTPS automático mediante Caddy + Let’s Encrypt.
+
+Cabeceras de seguridad añadidas (HSTS, X-Frame-Options, CSP...).
+
+
+
+    --  Arquitectura --
+
+Arquitectura clásica MVC + DAO.
+
+Controladores delgados + servicios con lógica de negocio desacoplada.
+
+Repositorios JPA para acceso a datos.
+
+Validaciones con Hibernate Validator (@Valid).
+
+DTOs para separar API pública de entidades internas.
+
+
+
+    -- Funcionalidades del sistema --
+
+Gestión completa de productos, categorías y carritos.
+
+Gestión de pedidos y envíos.
+
+Sistema de usuarios con autenticación y roles.
+
+Chat en tiempo real vía WebSockets para soporte cliente/admin.
+
+Envío de emails automáticos con Brevo API.
+
+Preparado para integración con TPV Redsys (sandbox funcional).
+
+
+
+    -- Base de datos --
+
+MySQL en AWS RDS (instancia dedicada).
+
+ORM con Hibernate (hbm2ddl.auto=update).
+
+Índices y paginación para mejorar rendimiento en consultas.
+
+    -- Testing --
+
+Pruebas  manuales con Postman.
+
+
+-------------------------------------------
+ Despliegue en AWS (Infraestructura Real)
+-------------------------------------------
+
+Producción desplegada en EC2 Ubuntu Server (t3.micro free tier), completamente containerizada.
+
+
+
+    -- Docker + ECR --
+
+Dockerfile para backend construido localmente.
+
+Imagen enviada a AWS ECR.
+
+EC2 realiza pull de las imágenes y las ejecuta con docker compose.
+
+
+
+    -- Reverse Proxy con Caddy --
+
+Configuración con:
+
+HTTPS automático
+
+Compresión gzip/zstd
+
+Rutas separadas para:
+
+API backend
+
+WebSockets
+
+Frontend Angular
+
+Imágenes estáticas
+
+---------------------
+Tecnologías utilizadas
+---------------------
+
+    -- Backend --
+
+Java 17
+Spring Boot 3.3
+Spring Security + JWT
+Spring Web
+Spring Data JPA
+WebSockets
+Hibernate Validator
+Lombok
+Dotenv
+Redsys API (modo prueba)
+Brevo Email API
+
+    -- Infraestructura --
+AWS EC2
+AWS RDS
+AWS ECR
+Docker & Docker Compose
+Caddy 2 (reverse proxy + HTTPS)
+
+
+------------------------------
+Instalación y ejecución local
+-----------------------------
+
+    -- Requisitos --
+
+Java 17
+MySQL
+Maven
+
+--------
+Licencia
+--------
+
+© 2025 Julio Vera — Todos los derechos reservados.
+No se permite el uso o redistribución sin autorización.
+
+-----
+Autor
+-----
+
+Francisco Javier Lucuix Vera
+📧 franjlucuixv@gmail.com
+
+🔗 linkedin.com/in/francisco-lucuix
